@@ -139,9 +139,9 @@ const SCREENS = {
   share() {
     const msg = S.message ?? fill(D.copy.share, { org: org().name, title: S.bill.title, link: link() });
     return { html: `
-      ${top('review', `<span class="topbar-title">${esc(S.bill.title)} · ${money(total())}</span>`)}
+      ${top('review')}
       <div class="body">
-        <h1>Who Was There?</h1>
+        <div class="stack"><h1>Who Was There?</h1><p class="sub">${esc(S.bill.title)} · ${money(total())}</p></div>
         ${seesaw(S.people)}
         <div class="chips">
           ${S.people.map(p => p.id === D.organizer
@@ -210,7 +210,7 @@ const SCREENS = {
     const amt = shareOf(me.id), items = itemsFor(me.id), done = S.said[me.id] || S.paid[me.id];
     const methods = S.handles.filter(h => h.handle);
     return { html: `
-      ${top('claim', `<span class="topbar-title">${esc(S.bill.title)}</span>`)}
+      ${top('claim')}
       <div class="body">
         <div class="hero-card">
           <div class="drop ${done ? 'landed' : ''}" aria-hidden="true">

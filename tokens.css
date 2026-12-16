@@ -16,8 +16,12 @@
 :root {
   /* ---- Brand --------------------------------------------------------- */
   --brand:          #31BD92;  /* logo green; big fills, celebration ground */
-  --brand-deep:     #136B52;  /* buttons, links, money (white on it passes contrast) */
-  --brand-deeper:   #0E4F3C;  /* pressed / hover state of brand-deep */
+  --brand-deep:     #13976B;  /* vibrant fills: buttons, ticks, selected tip (white on it is 3.7:1, fine for bold button text) */
+  --brand-text:     #0B7452;  /* green text and links on light grounds (5.3:1) */
+  --header:         var(--brand); /* the green header bar */
+  --on-header:      #FFFFFF;      /* reversed-out logo */
+  --on-header-ink:  var(--ink);   /* small text and icons on the bar (6.2:1) */
+  --brand-deeper:   #0E6B4C;  /* pressed / hover state of brand-deep */
   --brand-tint:     #DDF3EA;  /* icon buttons, soft pills */
   --brand-wash:     #E4F6EE;  /* selected rows */
   --on-brand:       #FFFFFF;  /* text and icons on brand-deep */
