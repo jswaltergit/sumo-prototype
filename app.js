@@ -468,9 +468,9 @@ const TWEAKS = [
   { v: '--accent', l: 'Nudge accent', t: 'color' },
   { v: '--ground', l: 'Background', t: 'color' },
   { v: '--ink', l: 'Text and bar', t: 'color' },
-  { v: '--font-display', l: 'Headings', t: 'select', o: ['"Nunito", ui-rounded, system-ui, sans-serif', '"Fredoka", system-ui, sans-serif', '"Baloo 2", system-ui, sans-serif', '"Outfit", system-ui, sans-serif', '"DM Sans", system-ui, sans-serif', '"Inter", system-ui, sans-serif'] },
-  { v: '--font-body', l: 'Body text', t: 'select', o: ['"Inter", system-ui, -apple-system, sans-serif', '"DM Sans", system-ui, sans-serif', '"Nunito", system-ui, sans-serif', '"Outfit", system-ui, sans-serif'] },
-  { v: '--weight-display', l: 'Heading weight', t: 'range', min: 600, max: 1000, step: 100 },
+  { v: '--font-display', l: 'Headings', t: 'select', o: ['"MG12", "Nunito", ui-rounded, system-ui, sans-serif', '"Nunito", ui-rounded, system-ui, sans-serif', '"Fredoka", system-ui, sans-serif', '"Baloo 2", system-ui, sans-serif', '"Outfit", system-ui, sans-serif', '"DM Sans", system-ui, sans-serif', '"Inter", system-ui, sans-serif'] },
+  { v: '--font-body', l: 'Body text', t: 'select', o: ['"Inter", system-ui, -apple-system, sans-serif', '"MG12", "Inter", system-ui, sans-serif', '"DM Sans", system-ui, sans-serif', '"Nunito", system-ui, sans-serif', '"Outfit", system-ui, sans-serif'] },
+  { v: '--weight-display', l: 'Heading weight', t: 'range', min: 400, max: 1000, step: 100 },
   { v: '--radius-scale', l: 'Roundness', t: 'range', min: 0.2, max: 1.8, step: 0.1 },
 ];
 const KEY = 'sumo-proto-tokens-v1';
@@ -478,7 +478,7 @@ const root = document.documentElement;
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
 const defaults = Object.fromEntries(TWEAKS.map(t => [t.v, getComputedStyle(root).getPropertyValue(t.v).trim()]));
-const fontName = f => f.split(',')[0].replace(/"/g, '');
+const fontName = f => f.split(',')[0].replace(/"/g, '').replace('MG12', 'Mg¹²');
 function applyTweaks() { TWEAKS.forEach(t => saved[t.v] ? root.style.setProperty(t.v, saved[t.v]) : root.style.removeProperty(t.v)); }
 function drawTweaks() {
   $('#tw-controls').innerHTML = TWEAKS.map(t => {

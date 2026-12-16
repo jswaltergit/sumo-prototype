@@ -5,6 +5,14 @@
    the prototype edits these live and can copy your changes back out.
    ========================================================================== */
 
+/* ---- Brand font: Mg¹² by Atipo (on trial) ------------------------------
+   The font files live in fonts/ on Jeff's machine only. They are NOT in the
+   GitHub repo (licence not checked for web use). Without them, everything
+   falls back to Nunito / Inter below, so the prototype still works.     */
+@font-face { font-family: "MG12"; font-weight: 400; font-display: swap; src: local("Mg¹² Regular"), local("Mg¹²-Regular"), url("fonts/mg12-Regular.otf") format("opentype"); }
+@font-face { font-family: "MG12"; font-weight: 500; font-display: swap; src: local("Mg¹² Medium"), local("Mg¹²-Medium"), url("fonts/mg12-Medium.otf") format("opentype"); }
+@font-face { font-family: "MG12"; font-weight: 700; font-display: swap; src: local("Mg¹² Bold"), local("Mg¹²-Bold"), url("fonts/mg12-Bold.otf") format("opentype"); }
+
 :root {
   /* ---- Brand --------------------------------------------------------- */
   --brand:          #31BD92;  /* logo green; big fills, celebration ground */
@@ -50,11 +58,11 @@
   --person-8: #C9A227;
 
   /* ---- Type ---------------------------------------------------------- */
-  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-display: "MG12", "Nunito", ui-rounded, system-ui, sans-serif;
   --font-body:    "Inter", system-ui, -apple-system, sans-serif;
   --font-receipt: "Courier New", ui-monospace, monospace;
-  --weight-display: 900;
-  --weight-button:  800;
+  --weight-display: 700;   /* MG12 tops out at Bold (700); Nunito looked best at 900 */
+  --weight-button:  700;
 
   --text-xs:   13px;
   --text-sm:   14px;
