@@ -243,3 +243,23 @@ h1 { letter-spacing: -0.02em; }
 .hero-card > .stack { display: flex; flex-direction: column; gap: 0 !important; }
 .theme-brand .seesaw { align-self: stretch; }
 .theme-brand .seesaw-bar { max-width: 290px; margin: 0 auto; }
+
+/* ==========================================================================
+   GREEN HEADER BAR
+   Light screens get a logo-green bar across the top (under the status bar)
+   with the logo reversed out. Small text and icons on it use ink for contrast.
+   ========================================================================== */
+.theme-light .topbar { background: var(--header); padding-bottom: var(--space-3); min-height: calc(var(--top-inset) + 60px); }
+.theme-light .topbar .logo { color: var(--on-header); height: 30px; }
+.theme-light .topbar .topbar-title,
+.theme-light .topbar .link-btn { color: var(--on-header-ink); font-weight: 700; }
+.theme-light .topbar .icon-btn { background: rgba(255, 255, 255, 0.28); color: var(--on-header-ink); }
+.theme-light .body { padding-top: var(--space-5); }
+
+/* Green text on light grounds uses the darker text green; fills stay vibrant */
+.btn-outline, .btn-ghost, .link-btn, .icon-btn, .pill-brand, .chip-dashed,
+.paid-count, .paid-tag, .link-box, .done-note { color: var(--brand-text); }
+.btn-outline { box-shadow: inset 0 0 0 2px var(--brand-deep); }
+
+/* Selected name chip: dark so the person's coloured o stands out */
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--on-brand); }
