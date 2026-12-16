@@ -25,18 +25,18 @@
   --logo:           var(--brand);
 
   /* ---- Accent: nudges and celebration ------------------------------- */
-  --accent:         #F2A44B;
-  --accent-wash:    #FFF1E3;
-  --accent-ink:     #7A3E0C;
-  --warn-wash:      #FFE9C7;
-  --warn-ink:       #8A4B00;
+  --accent:         #FFD23F;  /* Yolk: celebration and nudges only */
+  --accent-wash:    #FFF4C7;
+  --accent-ink:     #4D3A00;
+  --warn-wash:      #FFE98A;
+  --warn-ink:       #4D3A00;
 
   /* ---- Neutrals ------------------------------------------------------ */
-  --ground:         #F3F8F5;  /* screen background */
+  --ground:         #F1F7F3;  /* screen background */
   --surface:        #FFFFFF;  /* cards */
   --ink:            #1F2A22;  /* main text, the "sum line" bar */
   --ink-soft:       #56665A;  /* secondary text */
-  --line:           #EDF1EA;  /* dividers */
+  --line:           rgba(31, 42, 34, 0.11);  /* dividers */
   --scrim:          rgba(20, 28, 23, 0.45);
 
   /* ---- Camera screen ------------------------------------------------- */
@@ -59,7 +59,7 @@
 
   /* ---- Type ---------------------------------------------------------- */
   --font-display: "MG12", "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --font-body:    "Figtree", "Inter", system-ui, -apple-system, sans-serif;
   --font-receipt: "Courier New", ui-monospace, monospace;
   --weight-display: 700;   /* MG12 tops out at Bold (700); Nunito looked best at 900 */
   --weight-button:  700;
@@ -71,7 +71,8 @@
   --text-xl:   22px;
   --text-2xl:  30px;
   --text-3xl:  44px;
-  --text-hero: 56px;
+  --text-hero: 64px;
+  --sum-line:  6px;    /* the logo's bar: drawn under every sum */
 
   /* ---- Space --------------------------------------------------------- */
   --space-1: 4px;

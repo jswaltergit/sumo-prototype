@@ -177,3 +177,69 @@
 }
 @keyframes fall { to { transform: translateY(900px) rotate(var(--spin)); } }
 @media (prefers-reduced-motion: reduce) { .confetti i { animation: none; top: var(--y); } }
+
+/* ==========================================================================
+   THE SUM LINE
+   Design idea: every screen is a sum worked out on a napkin. Figures sit in
+   a column straight on the ground (no floating cards), and the only heavy
+   mark is the logo's bar, drawn under the figures before each total.
+   Cards stay only for things you act on: payment apps, the message, the nudge.
+   Yolk (--accent) is kept for moments that celebrate or ask for attention.
+   ========================================================================== */
+.list, .claim-list { background: none; box-shadow: none; border-radius: 0; padding: 0; border-top: 1px solid var(--line); }
+.list .row { border-bottom: 1px solid var(--line); }
+.list .row:last-child { border-bottom: 0; }
+.row-title, .amt { font-weight: 600; }
+.amt { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 17px; }
+h1 { letter-spacing: -0.02em; }
+:where(.app) h1 { font-size: 34px; }
+
+/* Review: the sum line sits between the figures and the total */
+.totals { padding: 0; }
+.grand { border-top: var(--sum-line) solid var(--ink); padding-top: var(--space-3); margin-top: var(--space-2); }
+.grand .big { font-size: 34px; }
+
+/* Share: payment handles as a plain column */
+.body > .card.card-pad { background: none; box-shadow: none; padding: 0; }
+.handle-row { border-bottom: 1px solid var(--line); min-height: 48px; }
+.handle-row:last-child { border-bottom: 0; }
+
+/* Balance bar: people sit on a full-width sum line */
+.seesaw { padding-top: 44px; }
+.seesaw-bar { height: var(--sum-line); max-width: none; width: 100%; }
+.seesaw-os { gap: var(--space-5); }
+
+/* Claim: the checked rows are the only tinted thing */
+.claim-row { border-radius: var(--radius-sm); }
+.claim-list .claim-row { border-bottom: 0; }
+.foot-bar { box-shadow: none; border-top: var(--sum-line) solid var(--ink); border-radius: 0; background: var(--ground); }
+
+/* Pay: no hero card. Your o drops onto the line and your amount is the sum under it */
+.hero-card { background: none; color: var(--ink); padding: var(--space-4) 0 0; border-radius: 0; gap: var(--space-3); align-items: stretch; }
+.hero-card .drop { align-items: center; height: 110px; }
+.drop .string { border-left-color: var(--brand); }
+.drop .mini-bar { width: 100%; height: var(--sum-line); background: var(--ink); }
+.hero-card > .stack { align-items: flex-start !important; }
+.hero-sub { color: var(--ink-soft); text-align: left; }
+.hero-amt { font-size: var(--text-hero); letter-spacing: -0.03em; }
+.hero-lines { color: var(--ink-soft); border-top: 1px solid var(--line); }
+.hero-lines .money { color: var(--ink); font-weight: 600; }
+
+/* Dashboard: progress is the sum line itself, filling with green as money comes back */
+.body > .card.card-pad.stack { background: none; box-shadow: none; padding: 0; }
+.progress-row .big { font-size: 34px; }
+.meter { height: var(--sum-line); border-radius: 0; background: var(--ink); }
+.meter i { border-radius: 0; }
+.seesaw + .progress-row { margin-top: var(--space-2); }
+.nudge { background: var(--accent); border-radius: var(--radius-lg); }
+.nudge h2, .nudge .note { color: var(--accent-ink); }
+.nudge .btn-primary { background: var(--ink); }
+
+/* Settled: the last o lands in Yolk */
+.theme-brand .seesaw .o.last { --c: var(--accent) !important; }
+.card.stack > .seesaw .seesaw-bar { display: none; }
+.card.stack > .meter { order: 1; margin-top: calc(-1 * var(--space-4)); }
+.card.stack > .progress-row { order: 2; }
+.hero-card > .stack { display: flex; flex-direction: column; gap: 0 !important; }
+.theme-brand .seesaw { align-self: stretch; }
+.theme-brand .seesaw-bar { max-width: 290px; margin: 0 auto; }
