@@ -64,13 +64,13 @@ const top = (backTo, mid = logo(), right = '<span class="spacer"></span>') =>
 
 // ---- Screens --------------------------------------------------------------
 const STEPS = [
-  { id: 'scan', t: 'Scan the receipt', r: 'Organizer' },
-  { id: 'review', t: 'Check the items', r: 'Organizer' },
-  { id: 'share', t: 'Add people and share', r: 'Organizer' },
-  { id: 'claim', t: 'Claim what you had', r: 'Friend' },
-  { id: 'pay', t: 'Pay back', r: 'Friend' },
-  { id: 'dashboard', t: 'Who has paid', r: 'Organizer' },
-  { id: 'settled', t: 'Everyone square', r: 'Everyone' },
+  { id: 'scan', t: 'Scan the Receipt', r: 'Organizer' },
+  { id: 'review', t: 'Check the Items', r: 'Organizer' },
+  { id: 'share', t: 'Add People and Share', r: 'Organizer' },
+  { id: 'claim', t: 'Claim What You Had', r: 'Friend' },
+  { id: 'pay', t: 'Pay Back', r: 'Friend' },
+  { id: 'dashboard', t: 'Who Has Paid', r: 'Organizer' },
+  { id: 'settled', t: 'Everyone Square', r: 'Everyone' },
 ];
 
 const SCREENS = {
@@ -84,7 +84,7 @@ const SCREENS = {
     return { tone: 'dark', theme: 'camera', html: `
       <header class="topbar">
         <span><button class="link-btn" data-act="toast" data-msg="Cancel goes back to your bills in the real app">Cancel</button></span>
-        <span class="cam-title">New bill</span><span></span>
+        <span class="cam-title">New Bill</span><span></span>
       </header>
       <div class="viewfinder ${S.scanning ? 'is-scanning' : ''}">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
@@ -103,7 +103,7 @@ const SCREENS = {
         <div class="cam-controls">
           <label class="link-btn" style="cursor:pointer">${I.upload} Upload<input type="file" accept="image/*" hidden data-change="upload"></label>
           <button class="shutter" data-act="shoot" aria-label="Take photo"><span></span></button>
-          <button class="link-btn" data-act="go" data-to="review">Type it in</button>
+          <button class="link-btn" data-act="go" data-to="review">Type It In</button>
         </div>
       </div>` };
   },
@@ -114,7 +114,7 @@ const SCREENS = {
       ${top('scan')}
       <div class="body">
         <div class="stack">
-          <span class="pill pill-brand">${I.check} Sumo read ${items.length} item${items.length === 1 ? '' : 's'}</span>
+          <span class="pill pill-brand">${I.check} Sumo Read ${items.length} Item${items.length === 1 ? '' : 's'}</span>
           <h1>${esc(S.bill.title)}</h1>
           <p class="sub">Tap anything that looks off.</p>
         </div>
@@ -123,7 +123,7 @@ const SCREENS = {
             <span class="grow" style="flex-direction:row;align-items:center">${esc(i.name)}${i.flag ? `<span class="pill pill-warn">${esc(i.flag)}</span>` : ''}</span>
             <span class="amt">${money(i.price)}</span></button>`).join('')}
         </div>
-        <button class="link-btn add-btn" data-act="edit" data-id="">${I.plus} Add an item</button>
+        <button class="link-btn add-btn" data-act="edit" data-id="">${I.plus} Add an Item</button>
         <div class="totals">
           <div><span>Subtotal</span><span class="money">${money(subtotal())}</span></div>
           <div><span>Tax</span><span class="money">${money(S.bill.tax)}</span></div>
@@ -133,7 +133,7 @@ const SCREENS = {
           <div class="grand"><span>Total</span><span class="big money">${money(total())}</span></div>
         </div>
       </div>
-      <footer class="foot"><button class="btn btn-primary" data-act="go" data-to="share">Looks right</button></footer>` };
+      <footer class="foot"><button class="btn btn-primary" data-act="go" data-to="share">Looks Right</button></footer>` };
   },
 
   share() {
@@ -141,7 +141,7 @@ const SCREENS = {
     return { html: `
       ${top('review', `<span class="topbar-title">${esc(S.bill.title)} · ${money(total())}</span>`)}
       <div class="body">
-        <h1>Who was there?</h1>
+        <h1>Who Was There?</h1>
         ${seesaw(S.people)}
         <div class="chips">
           ${S.people.map(p => p.id === D.organizer
@@ -149,25 +149,25 @@ const SCREENS = {
             : `<button class="chip" data-act="remove-person" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${o(p)}${esc(p.name)}<span class="x">${I.x}</span></button>`).join('')}
           ${S.adding
             ? `<form class="chip chip-input" data-submit="add-person">${o({ color: nextColor() })}<input id="new-name" name="n" placeholder="Name" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="New person's name"></form>`
-            : `<button class="chip chip-dashed" data-act="adding">${I.plus} Add name</button>`}
+            : `<button class="chip chip-dashed" data-act="adding">${I.plus} Add Name</button>`}
         </div>
         <div class="card card-pad stack">
-          <span class="label">Pay me back with</span>
+          <span class="label">Pay Me Back With</span>
           ${S.handles.map(h => `<div class="handle-row"><b>${esc(h.app)}</b>${h.handle
             ? `<span>${esc(h.handle)}</span>` : `<button class="link-btn" data-act="add-handle" data-app="${esc(h.app)}">Add</button>`}</div>`).join('')}
         </div>
         <div class="stack">
-          <label class="label" for="msg">Your message</label>
+          <label class="label" for="msg">Your Message</label>
           <textarea id="msg" class="bubble" rows="4" data-input="message">${esc(msg)}</textarea>
         </div>
       </div>
-      <footer class="foot"><button class="btn btn-primary" data-act="send-link">${I.share} Share to group chat</button></footer>` };
+      <footer class="foot"><button class="btn btn-primary" data-act="send-link">${I.share} Share to Group Chat</button></footer>` };
   },
 
   claim() {
     if (!person(S.me)) S.me = friends()[0]?.id;
     const me = person(S.me);
-    if (!me) return { html: `${top('share')}<div class="body"><h1>Add a friend first</h1><p class="sub">Go back and add who was there.</p></div>` };
+    if (!me) return { html: `${top('share')}<div class="body"><h1>Add a Friend First</h1><p class="sub">Go back and add who was there.</p></div>` };
     const row = i => {
       const mine = i.claims.includes(me.id), n = i.claims.length;
       const others = i.claims.filter(id => id !== me.id).map(person).filter(Boolean);
@@ -186,20 +186,20 @@ const SCREENS = {
       <header class="topbar center">${logo('logo-sm')}</header>
       <div class="body">
         <div class="stack">
-          <h1>${esc(org().name)} covered ${esc(S.bill.title)}</h1>
+          <h1>${esc(org().name)} Covered ${esc(S.bill.title)}</h1>
           <p class="sub">No app, no account. Just tap what you had.</p>
         </div>
         <div class="stack">
-          <span class="label">Which one are you?</span>
+          <span class="label">Which One Are You?</span>
           <div class="chips">${friends().map(p => `<button class="chip" aria-pressed="${p.id === me.id}" data-act="me" data-id="${p.id}">${o(p)}${esc(p.name)}</button>`).join('')}</div>
         </div>
         <div class="stack">
-          <span class="label">What did you have?</span>
+          <span class="label">What Did You Have?</span>
           <div class="card claim-list">${S.bill.items.map(row).join('')}</div>
         </div>
       </div>
       <footer class="foot foot-bar">
-        <div class="total"><span class="small">Your share with tax and tip</span><span class="big">${money(shareOf(me.id))}</span></div>
+        <div class="total"><span class="small">Your Share With Tax and Tip</span><span class="big">${money(shareOf(me.id))}</span></div>
         <button class="btn btn-primary btn-auto" data-act="go" data-to="pay" ${mineCount ? '' : 'disabled'}>Next</button>
       </footer>` };
   },
@@ -221,20 +221,20 @@ const SCREENS = {
             <span class="hero-amt">${money(amt)}</span>
           </div>
           <div class="hero-lines">
-            <div><span>Your items</span><span class="money">${money(items)}</span></div>
-            <div><span>Your share of tax and tip</span><span class="money">${money(r2(amt - items))}</span></div>
+            <div><span>Your Items</span><span class="money">${money(items)}</span></div>
+            <div><span>Your Share of Tax and Tip</span><span class="money">${money(r2(amt - items))}</span></div>
           </div>
         </div>
         ${done ? `<div class="done-note">${esc(org().name)} gets a heads-up to confirm it.</div>` : `
         <div class="stack">
-          <span class="label">Pay ${esc(org().name)} with</span>
+          <span class="label">Pay ${esc(org().name)} With</span>
           ${methods.map(h => `<button class="method" data-act="method" data-app="${esc(h.app)}"><span>${esc(h.app)}</span><span>${esc(h.handle)} ${I.chev}</span></button>`).join('')}
           <p class="small" style="text-align:center;padding:0 12px">Opens the app with ${money(amt)} and “${esc(S.bill.title)}” already filled in.</p>
         </div>`}
       </div>
       <footer class="foot">${done
-        ? `<button class="btn btn-primary" data-act="go" data-to="dashboard">See ${esc(org().name)}'s side</button>`
-        : `<button class="btn btn-outline" data-act="i-paid">I've paid ${esc(org().name)}</button>`}</footer>` };
+        ? `<button class="btn btn-primary" data-act="go" data-to="dashboard">See ${esc(org().name)}'s Side</button>`
+        : `<button class="btn btn-outline" data-act="i-paid">I've Paid ${esc(org().name)}</button>`}</footer>` };
   },
 
   dashboard() {
@@ -245,30 +245,30 @@ const SCREENS = {
     const rowFor = p => {
       const amt = shareOf(p.id);
       if (S.paid[p.id]) return `<div class="row">${o(p, 'sm')}<span class="grow"><span class="row-title">${esc(p.name)}</span><span class="small">${money(amt)} · paid by ${esc(S.paid[p.id])}</span></span><span class="paid-tag">${I.check} Paid</span></div>`;
-      if (S.said[p.id]) return `<div class="row">${o(p, 'sm')}<span class="grow"><span class="row-title">${esc(p.name)}</span><span class="small">Says they paid ${money(amt)} by ${esc(S.said[p.id])}</span></span><button class="btn btn-primary btn-sm" data-act="confirm" data-id="${p.id}">Got it</button></div>`;
+      if (S.said[p.id]) return `<div class="row">${o(p, 'sm')}<span class="grow"><span class="row-title">${esc(p.name)}</span><span class="small">Says they paid ${money(amt)} by ${esc(S.said[p.id])}</span></span><button class="btn btn-primary btn-sm" data-act="confirm" data-id="${p.id}">Got It</button></div>`;
       const status = itemsFor(p.id) ? `Owes ${money(amt)} · opened it` : 'Hasn’t claimed yet';
-      return `<div class="row">${o(p, 'sm')}<span class="grow"><span class="row-title">${esc(p.name)}</span><span class="small">${status}</span></span><button class="btn btn-outline btn-sm" data-act="confirm" data-id="${p.id}">Mark paid</button></div>`;
+      return `<div class="row">${o(p, 'sm')}<span class="grow"><span class="row-title">${esc(p.name)}</span><span class="small">${status}</span></span><button class="btn btn-outline btn-sm" data-act="confirm" data-id="${p.id}">Mark Paid</button></div>`;
     };
     let nudge = '';
     if (target && !S.said[target.id]) {
       const tpl = left.length === 1 ? D.copy.nudgeLast : D.copy.nudge;
       const text = S.nudges[target.id] ?? fill(tpl, { name: target.name, amount: money(shareOf(target.id)), org: org().name, title: S.bill.short || S.bill.title, link: link() });
       nudge = `<section class="nudge">
-        <h2>Give ${esc(target.name)} a friendly nudge</h2>
+        <h2>Give ${esc(target.name)} a Friendly Nudge</h2>
         <textarea rows="4" data-input="nudge" data-id="${target.id}" aria-label="Nudge message">${esc(text)}</textarea>
-        <button class="btn btn-primary" data-act="nudge" data-id="${target.id}">Send from my phone</button>
+        <button class="btn btn-primary" data-act="nudge" data-id="${target.id}">Send From My Phone</button>
         <p class="note">Sumo never texts anyone. It goes from your phone, in your words.</p>
       </section>`;
     }
     return { html: `
-      ${top(null, logo('logo-sm'), `<button class="link-btn" data-act="toast" data-msg="All bills comes after version 1">All bills</button>`).replace('<span class="spacer"></span>', '')}
+      ${top(null, logo('logo-sm'), `<button class="link-btn" data-act="toast" data-msg="All bills comes after version 1">All Bills</button>`).replace('<span class="spacer"></span>', '')}
       <div class="body">
         <h1>${esc(S.bill.title)}</h1>
         <div class="card card-pad stack" style="gap:var(--space-4)">
           ${seesaw(S.people, p => p.id !== D.organizer && !S.paid[p.id])}
           <div class="progress-row">
             <span class="big">${money(bk)} <small>of ${money(ow)} back</small></span>
-            <span class="paid-count">${paidN} of ${fr.length} paid</span>
+            <span class="paid-count">${paidN} of ${fr.length} Paid</span>
           </div>
           <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Paid back"><i style="width:${pct}%"></i></div>
         </div>
@@ -289,12 +289,12 @@ const SCREENS = {
       <header class="topbar center">${logo('logo-on-brand')}</header>
       <div class="body">
         ${seesaw(S.people, () => false, p => p.id === last?.id ? 'last' : '')}
-        <h1>Everyone square.</h1>
+        <h1>Everyone Square.</h1>
         <p class="sub">${last ? `${esc(last.name)} just paid. ` : ''}${esc(org().name)} got back all ${money(owed())} for ${esc(S.bill.title)}.</p>
       </div>
       <footer class="foot">
-        <button class="btn btn-ink" data-act="restart">Split another bill</button>
-        <button class="link-btn" data-act="tell">Tell the group</button>
+        <button class="btn btn-ink" data-act="restart">Split Another Bill</button>
+        <button class="link-btn" data-act="tell">Tell the Group</button>
       </footer>` };
   },
 };
@@ -337,7 +337,7 @@ function finishScan() {
 }
 function editSheet(id) {
   const it = S.bill.items.find(i => i.id === id);
-  openSheet(`<h2>${it ? 'Fix this item' : 'Add an item'}</h2>
+  openSheet(`<h2>${it ? 'Fix This Item' : 'Add an Item'}</h2>
     <form class="stack" style="gap:var(--space-4)" data-submit="save-item" data-id="${it ? it.id : ''}">
       ${it?.flag ? `<p class="small">Sumo wasn’t sure about this one. Check the name and price.</p>` : ''}
       <div class="field-row">
@@ -345,8 +345,8 @@ function editSheet(id) {
         <label class="field"><span class="label">Price</span><input name="price" inputmode="decimal" value="${it ? it.price.toFixed(2) : ''}" required pattern="[0-9]*[.,]?[0-9]{0,2}"></label>
       </div>
       <div class="actions">
-        <button class="btn btn-primary" type="submit">${it ? 'Save' : 'Add item'}</button>
-        ${it ? `<button class="btn btn-ghost" type="button" data-act="delete-item" data-id="${it.id}">Remove item</button>` : ''}
+        <button class="btn btn-primary" type="submit">${it ? 'Save' : 'Add Item'}</button>
+        ${it ? `<button class="btn btn-ghost" type="button" data-act="delete-item" data-id="${it.id}">Remove Item</button>` : ''}
       </div>
     </form>`);
 }
@@ -359,8 +359,8 @@ function payDetails(app) {
     <div class="kv"><div><span>To</span><span>${esc(h.handle)}</span></div><div><span>Amount</span><span>$${amt}</span></div><div><span>Note</span><span>${esc(S.bill.title)}</span></div></div>
     <div class="deep-link">${esc(url)}</div>
     <div class="actions">
-      <button class="btn btn-primary" data-act="i-paid" data-method="${esc(app)}">I paid in ${esc(app)}</button>
-      <button class="btn btn-ghost" data-act="close">Not yet</button>
+      <button class="btn btn-primary" data-act="i-paid" data-method="${esc(app)}">I Paid in ${esc(app)}</button>
+      <button class="btn btn-ghost" data-act="close">Not Yet</button>
     </div>`);
 }
 
@@ -385,17 +385,17 @@ const ACTIONS = {
   },
   'add-handle': d => openSheet(`<h2>Add ${esc(d.app)}</h2>
     <form class="stack" style="gap:var(--space-4)" data-submit="save-handle" data-app="${esc(d.app)}">
-      <label class="field"><span class="label">Your ${esc(d.app)} username</span><input name="h" placeholder="jeffw" required maxlength="30" autocomplete="off"></label>
+      <label class="field"><span class="label">Your ${esc(d.app)} Username</span><input name="h" placeholder="jeffw" required maxlength="30" autocomplete="off"></label>
       <button class="btn btn-primary" type="submit">Save</button></form>`),
   'send-link': async () => {
     const msg = $('#msg')?.value || '';
     const ok = await copy(msg);
-    openSheet(`<h2>Link ready</h2>
+    openSheet(`<h2>Link Ready</h2>
       <div class="link-box"><span>${esc(link())}</span>${I.copy}</div>
       <p class="sub">${ok ? 'Your message and link are copied. Paste them in the group chat.' : 'Copy your message and paste it in the group chat.'} Friends open it in their browser. No app, no sign-up.</p>
       <div class="actions">
-        <button class="btn btn-primary" data-act="go" data-to="claim">See what friends see</button>
-        <button class="btn btn-ghost" data-act="copy-msg">Copy again</button>
+        <button class="btn btn-primary" data-act="go" data-to="claim">See What Friends See</button>
+        <button class="btn btn-ghost" data-act="copy-msg">Copy Again</button>
       </div>`);
   },
   'copy-msg': async () => toast(await copy($('#msg')?.value || '') ? 'Copied' : 'Copy didn’t work here'),
@@ -463,14 +463,14 @@ document.addEventListener('keydown', e => {
 
 // ---- Tweak panel: edits tokens live --------------------------------------
 const TWEAKS = [
-  { v: '--brand', l: 'Logo green', t: 'color' },
-  { v: '--brand-deep', l: 'Buttons and links', t: 'color' },
-  { v: '--accent', l: 'Nudge accent', t: 'color' },
+  { v: '--brand', l: 'Logo Green', t: 'color' },
+  { v: '--brand-deep', l: 'Buttons and Links', t: 'color' },
+  { v: '--accent', l: 'Nudge Accent', t: 'color' },
   { v: '--ground', l: 'Background', t: 'color' },
-  { v: '--ink', l: 'Text and bar', t: 'color' },
+  { v: '--ink', l: 'Text and Bar', t: 'color' },
   { v: '--font-display', l: 'Headings', t: 'select', o: ['"MG12", "Nunito", ui-rounded, system-ui, sans-serif', '"Nunito", ui-rounded, system-ui, sans-serif', '"Fredoka", system-ui, sans-serif', '"Baloo 2", system-ui, sans-serif', '"Outfit", system-ui, sans-serif', '"DM Sans", system-ui, sans-serif', '"Inter", system-ui, sans-serif'] },
-  { v: '--font-body', l: 'Body text', t: 'select', o: ['"Inter", system-ui, -apple-system, sans-serif', '"MG12", "Inter", system-ui, sans-serif', '"DM Sans", system-ui, sans-serif', '"Nunito", system-ui, sans-serif', '"Outfit", system-ui, sans-serif'] },
-  { v: '--weight-display', l: 'Heading weight', t: 'range', min: 400, max: 1000, step: 100 },
+  { v: '--font-body', l: 'Body Text', t: 'select', o: ['"Inter", system-ui, -apple-system, sans-serif', '"MG12", "Inter", system-ui, sans-serif', '"DM Sans", system-ui, sans-serif', '"Nunito", system-ui, sans-serif', '"Outfit", system-ui, sans-serif'] },
+  { v: '--weight-display', l: 'Heading Weight', t: 'range', min: 400, max: 1000, step: 100 },
   { v: '--radius-scale', l: 'Roundness', t: 'range', min: 0.2, max: 1.8, step: 0.1 },
 ];
 const KEY = 'sumo-proto-tokens-v1';

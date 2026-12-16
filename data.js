@@ -12,7 +12,7 @@ window.SUMO_DATA = {
   friend: 'dave',      // who the friend screens open as
 
   bill: {
-    title: 'Saturday dinner',
+    title: 'Saturday Dinner',
     short: 'Saturday',  // used in nudges
     place: 'Trattoria',
     date: 'Sat 12/12',
