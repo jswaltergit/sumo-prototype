@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sumo prototype</title>
+<meta name="claude:search" content="A clickable phone prototype of Sumo, a bill-splitting web app. Walk through scanning a receipt, checking the items, sharing a link, friends claiming what they had, paying back through prefilled payment links, a dashboard with a friendly nudge, and an everyone-square celebration. Sage green, rounded type and coloured circles for people; a side panel jumps between screens and tweaks colours, fonts and corner radius live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..1000&family=Inter:wght@400..700&family=Fredoka:wght@500..700&family=Baloo+2:wght@600..800&family=Outfit:wght@500..900&family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="screens.css">
+<link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="panel" id="panel" aria-label="Prototype controls">
+    <div class="panel-head"><span class="logo" data-logo></span><b>Prototype</b></div>
+    <p>The version 1 flow for one receipt, with a sample bill. Nothing is sent or saved anywhere.</p>
+    <nav class="steps" id="steps" aria-label="Screens"></nav>
+    <button class="panel-btn" data-act="restart">Start over with the sample bill</button>
+    <details class="tweaks" id="tweaks">
+      <summary>Tweak the look</summary>
+      <p class="hint">Changes apply live and stay in this browser. Copy them into tokens.css to keep them.</p>
+      <div id="tw-controls"></div>
+      <div class="tw-actions">
+        <button class="panel-btn" data-act="tw-copy">Copy as CSS</button>
+        <button class="panel-btn" data-act="tw-reset">Reset</button>
+      </div>
+      <textarea class="tw-out" id="tw-out" readonly hidden aria-label="Token overrides as CSS"></textarea>
+    </details>
+  </aside>
+
+  <div class="stage">
+    <div class="phone app" id="phone">
+      <div class="statusbar" aria-hidden="true">
+        <span>9:41</span>
+        <span class="icons">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" opacity=".4"/><rect x="2.5" y="2.5" width="16" height="7" rx="2" fill="currentColor" stroke="none"/><path d="M24.5 4v4" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></svg>
+        </span>
+      </div>
+      <main class="screen" id="screen"></main>
+      <div class="overlay" id="overlay"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+<button class="menu-btn" data-act="menu" aria-label="Screens and settings">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Screens
+</button>
+
+<script src="logo.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

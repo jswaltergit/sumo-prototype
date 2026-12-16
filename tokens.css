@@ -1,0 +1,106 @@
+/* ==========================================================================
+   SUMO DESIGN TOKENS
+   Every colour, font, size, radius, shadow and motion value lives here.
+   Change a value and every screen follows. The "Tweak the look" panel in
+   the prototype edits these live and can copy your changes back out.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand --------------------------------------------------------- */
+  --brand:          #31BD92;  /* logo green; big fills, celebration ground */
+  --brand-deep:     #136B52;  /* buttons, links, money (white on it passes contrast) */
+  --brand-deeper:   #0E4F3C;  /* pressed / hover state of brand-deep */
+  --brand-tint:     #DDF3EA;  /* icon buttons, soft pills */
+  --brand-wash:     #E4F6EE;  /* selected rows */
+  --on-brand:       #FFFFFF;  /* text and icons on brand-deep */
+  --on-brand-soft:  #D3F0E4;  /* secondary text on brand-deep */
+  --logo:           var(--brand);
+
+  /* ---- Accent: nudges and celebration ------------------------------- */
+  --accent:         #F2A44B;
+  --accent-wash:    #FFF1E3;
+  --accent-ink:     #7A3E0C;
+  --warn-wash:      #FFE9C7;
+  --warn-ink:       #8A4B00;
+
+  /* ---- Neutrals ------------------------------------------------------ */
+  --ground:         #F3F8F5;  /* screen background */
+  --surface:        #FFFFFF;  /* cards */
+  --ink:            #1F2A22;  /* main text, the "sum line" bar */
+  --ink-soft:       #56665A;  /* secondary text */
+  --line:           #EDF1EA;  /* dividers */
+  --scrim:          rgba(20, 28, 23, 0.45);
+
+  /* ---- Camera screen ------------------------------------------------- */
+  --camera:         #1B221D;
+  --camera-ink:     #F3F8F5;
+  --camera-soft:    #D3F0E4;
+  --scan:           #6FD3AE;
+  --paper:          #FBFAF6;
+  --paper-ink:      #3A3A36;
+
+  /* ---- People: each person is a coloured "o" ------------------------- */
+  --person-1: #4F7A57;   /* organizer */
+  --person-2: #E0913A;
+  --person-3: #5B7FC7;
+  --person-4: #B565A7;
+  --person-5: #D9604C;
+  --person-6: #2F9E9B;
+  --person-7: #8C6BD6;
+  --person-8: #C9A227;
+
+  /* ---- Type ---------------------------------------------------------- */
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --font-receipt: "Courier New", ui-monospace, monospace;
+  --weight-display: 900;
+  --weight-button:  800;
+
+  --text-xs:   13px;
+  --text-sm:   14px;
+  --text-md:   16px;
+  --text-lg:   18px;
+  --text-xl:   22px;
+  --text-2xl:  30px;
+  --text-3xl:  44px;
+  --text-hero: 56px;
+
+  /* ---- Space --------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 28px;
+  --space-7: 40px;
+  --screen-pad: 20px;
+
+  /* ---- Shape --------------------------------------------------------- */
+  --radius-scale: 1;     /* one knob for how round everything is */
+  --radius-sm:   calc(14px * var(--radius-scale));
+  --radius-md:   calc(20px * var(--radius-scale));
+  --radius-lg:   calc(26px * var(--radius-scale));
+  --radius-pill: 999px;
+
+  /* ---- Elevation ----------------------------------------------------- */
+  --shadow-card:  0 1px 2px rgba(31, 42, 34, 0.04);
+  --shadow-sheet: 0 -6px 24px rgba(31, 42, 34, 0.10);
+  --shadow-pop:   0 10px 30px rgba(31, 42, 34, 0.18);
+
+  /* ---- Controls ------------------------------------------------------ */
+  --tap:      44px;   /* minimum touch target */
+  --button-h: 56px;
+  --row-h:    56px;
+  --o-ring:   0.22;   /* ring thickness of the people o's, as a share of size */
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease-out:    cubic-bezier(.2, .8, .2, 1);
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-fast: 140ms;
+  --dur:      260ms;
+  --dur-slow: 600ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}
